@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+@theme inline {
+  --color-paper:  light-dark(var(--color-stone-100),  var(--color-stone-900));
+  --color-ink:    light-dark(var(--color-stone-900),  var(--color-stone-100));
+  --color-muted:  light-dark(var(--color-stone-600),  var(--color-stone-400));
+  --color-accent: light-dark(var(--color-blue-700),   var(--color-blue-300));
+  --color-line:   light-dark(var(--color-stone-200),  var(--color-stone-800));
+}
