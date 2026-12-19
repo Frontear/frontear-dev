@@ -1,0 +1,10 @@
+{
+	"name": "frontear-dev",
+	"compatibility_date": "2026-12-15",
+	"assets": {
+    // Relative path to repository root, assumes exact structure by `nix build`.
+		"directory": "../result/lib/node_modules/website/dist",
+    // Astro's `404.astro` page doesn't render unless this is set.
+    "not_found_handling": "404-page"
+	}
+}
