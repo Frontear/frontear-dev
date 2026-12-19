@@ -12,7 +12,7 @@ export default defineConfig({
 
   env: {
     schema: {
-      SOURCE_DATE_EPOCH: envField.number({ context: "client", access: "public" }),
+      SOURCE_DATE_EPOCH: envField.number({ context: "server", access: "public" }),
     },
   },
 });

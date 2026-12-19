@@ -3,8 +3,7 @@
   buildNpmPackage,
   importNpmLock,
 
-  # Default value of 1980-01-01
-  lastModified ? 315532800,
+  lastModified ? throw "set `lastModified` to an epoch string",
 }:
 let
   srcRoot = ../../../website;
@@ -34,7 +33,7 @@ in buildNpmPackage (finalAttrs: {
   #
   # The `lastModified` value comes from the flake itself.
   env = {
-    SOURCE_DATE_EPOCH = lastModified;
+    SOURCE_DATE_EPOCH = toString lastModified;
   };
 
   # Consumed by the `devShell`.
