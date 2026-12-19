@@ -1,9 +1,45 @@
 ---
 import Base from '../layouts/Base.astro';
+
+// TODO: move this to a more logical place.
+const status = [
+  { label: "working at", primary: "DataAnnotation", secondary: "AI Trainer" },
+  { label: "studying", primary: "Computer Science", secondary: "Toronto Metropolitan University, class of 2027" },
+];
+
+// TODO: move this too
+const links = [
+  { name: "github", href: "https://github.com/Frontear" },
+  { name: "linkedin", href: "https://linkedin.com/in/alirizvi922" },
+  { name: "email", href: "mailto:contact@frontear.dev" },
+];
 ---
 
 <Base title="Home">
-  <section class="flex flex-1 flex-col py-8 text-center before:flex-2 after:flex-3">
-    <h1 class="text-7xl">Under Construction</h1>
+  <section class="border-b border-line pt-4.5 pb-2 sm:pb-4">
+    <h1 class="mb-2.5 font-serif text-2xl font-medium text-balance">Hi, I'm Ali Rizvi</h1>
+    <p class="font-serif text-base">
+      <!-- TODO: make this catchy, cool, and stand out. -->
+      Student 🎓, NixOS enthusiast ❄️, in love with computers 💻.
+    </p>
+
+    <dl class="mt-4 mb-1.5 flex flex-col gap-y-1 sm:mb-3">
+      {status.map(({ label, primary, secondary }) => (
+        <div class="flex items-baseline gap-x-3 sm:gap-x-4">
+          <dt class="shrink-0 w-20 sm:w-30 font-mono text-xs text-muted">{label}</dt>
+          <dd class="flex-1 min-w-0">
+            {primary} <span class="text-muted">· {secondary}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+
+    <div class="flex flex-wrap gap-x-4.5 gap-y-1 font-mono text-xs text-muted">
+      {links.map(({ name, href }) => (
+        <a href={href} class="underline decoration-accent underline-offset-4 hover:text-accent py-2.5 sm:py-0.75">
+          {name}
+        </a>
+      ))}
+    </div>
   </section>
 </Base>
