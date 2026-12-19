@@ -1,12 +1,9 @@
 {
   mkShell,
-
-  website,
+  inputsFrom,
 }:
 mkShell {
-  inputsFrom = [
-    website
-  ];
+  inherit inputsFrom;
 
   packages = [
   ];

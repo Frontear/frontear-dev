@@ -3,8 +3,12 @@
 }:
 {
   perSystem = { self', pkgs, ... }: {
-    devShells.default = pkgs.callPackage ./shell.nix {
-      website = self'.packages.default;
+    devShells = {
+      default = pkgs.callPackage ./default/shell.nix {
+        inputsFrom = [
+          self'.packages.default
+        ];
+      };
     };
   };
 }

@@ -4,7 +4,7 @@
   importNpmLock,
 }:
 let
-  srcRoot = ../../website;
+  srcRoot = ../../../website;
   manifest = (lib.importJSON (srcRoot + /package.json));
 in buildNpmPackage (finalAttrs: {
   pname = manifest.name;
@@ -26,7 +26,7 @@ in buildNpmPackage (finalAttrs: {
   inherit (importNpmLock) npmConfigHook;
 
   meta = with lib; {
-    description = "The landing page of https://github.com/Frontear";
+    description = "The source code for my personal website";
     homepage = "https://github.com/Frontear/frontear-dev";
 
     license = licenses.agpl3Plus;
