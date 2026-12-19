@@ -1,8 +1,17 @@
 ---
+import { SOURCE_DATE_EPOCH } from "astro:env/client";
+
+// `SOURCE_DATE_EPOCH` is in seconds, `new Date` accepts milliseconds.
+const sourceDate = new Date(SOURCE_DATE_EPOCH * 1000);
+
+const startYear = 2026;
+const endYear = sourceDate.getFullYear();
+// `\u2013` is the en dash.
+const year = startYear == endYear ? `${startYear}` : `${startYear} \u2013 ${endYear}`;
 ---
 
 <footer class="mt-6 flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-stone-300 dark:border-stone-800 pt-2.5 font-mono text-xs text-stone-600 dark:text-stone-400">
-  <span>&copy; 2026 Ali Rizvi</span>
+  <span>&copy; {year} Ali Rizvi</span>
   <span>
     <a href="https://github.com/Frontear/frontear-dev" class="text-blue-700 dark:text-blue-300 hover:underline">source</a>
   </span>

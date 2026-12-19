@@ -2,6 +2,9 @@
   lib,
   buildNpmPackage,
   importNpmLock,
+
+  # Default value of 1980-01-01
+  lastModified ? 315532800,
 }:
 let
   srcRoot = ../../../website;
@@ -24,6 +27,22 @@ in buildNpmPackage (finalAttrs: {
 
   npmDeps = importNpmLock { npmRoot = srcRoot; };
   inherit (importNpmLock) npmConfigHook;
+
+  # SOURCE_DATE_EPOCH normally checks the `mtime` of source files and picks the
+  # latest one, but in our case `src` is a derivation that copies the files
+  # into the store, which drops their `mtime` values.
+  #
+  # The `lastModified` value comes from the flake itself.
+  env = {
+    SOURCE_DATE_EPOCH = lastModified;
+  };
+
+  # Consumed by the `devShell`.
+  passthru = {
+    inherit (finalAttrs)
+      env
+      ;
+  };
 
   meta = with lib; {
     description = "The source code for my personal website";
