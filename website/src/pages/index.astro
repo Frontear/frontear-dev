@@ -1,17 +1,70 @@
 ---
 import Base from '../layouts/Base.astro';
 
-// TODO: move this to a more logical place.
+// TODO: move all of these data stubs to an external file.
+//
+// The ones that require external data should have a CI workflow that refreshes
+// them periodically.
 const status = [
   { label: "working at", primary: "DataAnnotation", secondary: "AI Trainer" },
   { label: "studying", primary: "Computer Science", secondary: "Toronto Metropolitan University, class of 2027" },
 ];
 
-// TODO: move this too
 const links = [
   { name: "github", href: "https://github.com/Frontear" },
   { name: "linkedin", href: "https://linkedin.com/in/alirizvi922" },
   { name: "email", href: "mailto:contact@frontear.dev" },
+];
+
+const projects = [
+  {
+    name: "antigrafo",
+    href: "https://github.com/Frontear/antigrafo",
+    description: "Finds duplicate files while reading as little as possible",
+    language: "rust",
+  },
+  {
+    name: "code2nix",
+    href: "https://github.com/Frontear/code2nix",
+    description: "Turns your VS Code extensions into a declarative Nix expression",
+    language: "rust",
+  },
+  {
+    name: "frontear-dev",
+    href: "https://github.com/Frontear/frontear-dev",
+    description: "The source code for https://frontear.dev",
+    language: "astro",
+  },
+];
+
+// https://github.com/search?q=author%3AFrontear+is%3Apr+is%3Amerged+-user%3AFrontear&type=pullrequests
+const contributions = [
+  {
+    owner: "NixOS",
+    repo: "nixpkgs",
+    number: 578964,
+    description: "linux-manual: fix build with Linux 7.3"
+  },
+  {
+    owner: "Mic92",
+    repo: "nixpkgs-review",
+    number: 558,
+    description: "Add support for a custom cache directory via `NIXPKGS_REVIEW_CACHE_DIR`"
+  },
+  {
+    owner: "NixOS",
+    repo: "nixpkgs",
+    number: 427003,
+    description: "gimp3: introduce patch to fix crashing issue"
+  }
+];
+
+const posts = [
+  {
+    title: "Lorem ipsum dolor sit amet",
+    date: "1970-01-01",
+    tag: "foo",
+  }
 ];
 ---
 
@@ -41,5 +94,78 @@ const links = [
         </a>
       ))}
     </div>
+  </section>
+
+  <section class="pt-5">
+    <div class="flex items-baseline justify-between">
+      <h2 class="font-serif text-base font-semibold">Projects</h2>
+        <a href="/projects" class="py-1.5 font-mono text-xs leading-[normal] text-accent hover:underline">
+          all projects &rarr;
+        </a>
+    </div>
+    <ul>
+      {projects.map(({ name, href, description, language }) => (
+      <li class="flex flex-wrap items-baseline gap-x-4 border-b border-line py-1.5 last:border-b-0 sm:flex-nowrap">
+        <a
+          href={href}
+          class="flex-1 font-mono text-sm font-medium text-accent hover:underline sm:w-30 sm:flex-none"
+        >
+          {name}
+        </a>
+        <p class="order-last basis-full sm:order-0 sm:min-w-0 sm:flex-1">
+          {description}
+        </p>
+        <span class="shrink-0 font-mono text-xs text-muted">{language}</span>
+      </li>
+    ))}
+    </ul>
+  </section>
+
+  <section class="pt-5">
+    <div class="flex items-baseline justify-between">
+      <h2 class="font-serif text-base font-semibold">Contributions</h2>
+        <a href="/contributions" class="py-1.5 font-mono text-xs leading-[normal] text-accent hover:underline">
+          all contributions &rarr;
+        </a>
+    </div>
+    <ul>
+      {contributions.map(({ owner, repo, number, description }) => (
+      <li class="flex flex-wrap items-baseline gap-x-4 border-b border-line py-1.5 last:border-b-0 sm:flex-nowrap">
+        <a
+          href={`https://github.com/${owner}/${repo}/pull/${number}`}
+          class="flex-1 font-mono text-sm font-medium text-accent hover:underline sm:w-30 sm:flex-none"
+        >
+          {repo}
+        </a>
+        <p class="order-last basis-full sm:order-0 sm:min-w-0 sm:flex-1">
+          {description}
+        </p>
+        <span class="shrink-0 font-mono text-xs text-muted">#{number}</span>
+      </li>
+    ))}
+    </ul>
+  </section>
+
+  <section class="pt-5">
+    <div class="flex items-baseline justify-between">
+      <h2 class="font-serif text-base font-semibold">Writing</h2>
+        <a href="/writing" class="py-1.5 font-mono text-xs leading-[normal] text-accent hover:underline">
+          all posts &rarr;
+        </a>
+    </div>
+    <ul>
+      {posts.map(({ title, date, tag }) => (
+      <li class="flex flex-wrap items-baseline gap-x-4 border-b border-line py-1.5 last:border-b-0 sm:flex-nowrap">
+        <time slot="label" datetime={date} class="flex-1 font-mono text-xs text-muted sm:w-30 sm:flex-none">{date}</time>
+        <a
+          href="/writing/2026/lorem-ipsum"
+          class="order-last basis-full sm:order-0 sm:min-w-0 sm:flex-1 hover:text-accent"
+        >
+          {title}
+        </a>
+        <span class="shrink-0 font-mono text-xs text-muted">#{tag}</span>
+      </li>
+    ))}
+    </ul>
   </section>
 </Base>
