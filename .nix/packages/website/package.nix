@@ -15,6 +15,7 @@ in buildNpmPackage (finalAttrs: {
   src = with lib.fileset; toSource {
     root = srcRoot;
     fileset = unions [
+      (srcRoot + /content)
       (srcRoot + /public)
       (srcRoot + /src)
       (srcRoot + /astro.config.mjs)

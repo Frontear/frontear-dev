@@ -1,0 +1,34 @@
+{
+  "status": [
+    {
+      "id": 0,
+      "label": "working at",
+      "primary": "DataAnnotation",
+      "detail": "AI Trainer"
+    },
+    {
+      "id": 1,
+      "label": "studying",
+      "primary": "Computer Science",
+      "detail": "Toronto Metropolitan University"
+    }
+  ],
+
+  "links": [
+    {
+      "id": 0,
+      "label": "github",
+      "href": "https://github.com/Frontear"
+    },
+    {
+      "id": 1,
+      "label": "linkedin",
+      "href": "https://linkedin.com/in/alirizvi922"
+    },
+    {
+      "id": 2,
+      "label": "email",
+      "href": "mailto:contact@frontear.dev"
+    }
+  ]
+}

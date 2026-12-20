@@ -1,63 +1,11 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
-// TODO: move all of these data stubs to an external file.
-//
-// The ones that require external data should have a CI workflow that refreshes
-// them periodically.
-const status = [
-  { label: "working at", primary: "DataAnnotation", secondary: "AI Trainer" },
-  { label: "studying", primary: "Computer Science", secondary: "Toronto Metropolitan University, class of 2027" },
-];
-
-const links = [
-  { name: "github", href: "https://github.com/Frontear" },
-  { name: "linkedin", href: "https://linkedin.com/in/alirizvi922" },
-  { name: "email", href: "mailto:contact@frontear.dev" },
-];
-
-const projects = [
-  {
-    name: "antigrafo",
-    href: "https://github.com/Frontear/antigrafo",
-    description: "Finds duplicate files while reading as little as possible",
-    language: "rust",
-  },
-  {
-    name: "code2nix",
-    href: "https://github.com/Frontear/code2nix",
-    description: "Turns your VS Code extensions into a declarative Nix expression",
-    language: "rust",
-  },
-  {
-    name: "frontear-dev",
-    href: "https://github.com/Frontear/frontear-dev",
-    description: "The source code for https://frontear.dev",
-    language: "astro",
-  },
-];
-
-// https://github.com/search?q=author%3AFrontear+is%3Apr+is%3Amerged+-user%3AFrontear&type=pullrequests
-const contributions = [
-  {
-    owner: "NixOS",
-    repo: "nixpkgs",
-    number: 578964,
-    description: "linux-manual: fix build with Linux 7.3"
-  },
-  {
-    owner: "Mic92",
-    repo: "nixpkgs-review",
-    number: 558,
-    description: "Add support for a custom cache directory via `NIXPKGS_REVIEW_CACHE_DIR`"
-  },
-  {
-    owner: "NixOS",
-    repo: "nixpkgs",
-    number: 427003,
-    description: "gimp3: introduce patch to fix crashing issue"
-  }
-];
+const status = (await getCollection("status")).map(x => x.data);
+const links = (await getCollection("links")).map(x => x.data);
+const projects = (await getCollection("projects")).map(x => x.data).slice(0, 3);
+const contributions = (await getCollection("contributions")).map(x => x.data).slice(0, 3); // https://github.com/search?q=author%3AFrontear+is%3Apr+is%3Amerged+-user%3AFrontear&type=pullrequests
 
 const posts = [
   {
@@ -77,20 +25,20 @@ const posts = [
     </p>
 
     <dl class="mt-4 mb-1.5 flex flex-col gap-y-1 sm:mb-3">
-      {status.map(({ label, primary, secondary }) => (
+      {status.map(({ label, primary, detail }) => (
         <div class="flex items-baseline gap-x-3 sm:gap-x-4">
           <dt class="shrink-0 w-20 sm:w-30 font-mono text-xs text-muted">{label}</dt>
           <dd class="flex-1 min-w-0">
-            {primary} <span class="text-muted">· {secondary}</span>
+            {primary} <span class="text-muted">· {detail}</span>
           </dd>
         </div>
       ))}
     </dl>
 
     <div class="flex flex-wrap gap-x-4.5 gap-y-1 font-mono text-xs text-muted">
-      {links.map(({ name, href }) => (
+      {links.map(({ label, href }) => (
         <a href={href} class="underline decoration-accent underline-offset-4 hover:text-accent py-2.5 sm:py-0.75">
-          {name}
+          {label}
         </a>
       ))}
     </div>

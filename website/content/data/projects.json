@@ -1,0 +1,23 @@
+[
+  {
+    "id": 0,
+    "name": "antigrafo",
+    "href": "https://github.com/Frontear/antigrafo",
+    "description": "Finds duplicate files while reading as little as possible",
+    "language": "rust"
+  },
+  {
+    "id": 1,
+    "name": "code2nix",
+    "href": "https://github.com/Frontear/code2nix",
+    "description": "Turns your VS Code extensions into a declarative Nix expression",
+    "language": "rust"
+  },
+  {
+    "id": 2,
+    "name": "frontear-dev",
+    "href": "https://github.com/Frontear/frontear-dev",
+    "description": "The source code for https://frontear.dev",
+    "language": "astro"
+  }
+]
