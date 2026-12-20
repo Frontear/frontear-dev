@@ -1,19 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
+import { formatDate, getPosts } from '../utils/posts';
+
 import Base from '../layouts/Base.astro';
 
 const status = (await getCollection("status")).map(x => x.data);
 const links = (await getCollection("links")).map(x => x.data);
 const projects = (await getCollection("projects")).map(x => x.data).slice(0, 3);
 const contributions = (await getCollection("contributions")).map(x => x.data).slice(0, 3); // https://github.com/search?q=author%3AFrontear+is%3Apr+is%3Amerged+-user%3AFrontear&type=pullrequests
-
-const posts = [
-  {
-    title: "Lorem ipsum dolor sit amet",
-    date: "1970-01-01",
-    tag: "foo",
-  }
-];
+const posts = (await getPosts()).slice(0, 3).map(x => ({ id: x.id, ...x.data }));
 ---
 
 <Base title="Home">
@@ -102,11 +97,11 @@ const posts = [
         </a>
     </div>
     <ul>
-      {posts.map(({ title, date, tag }) => (
+      {posts.map(({ id, title, date, tag }) => (
       <li class="flex flex-wrap items-baseline gap-x-4 border-b border-line py-1.5 last:border-b-0 sm:flex-nowrap">
-        <time slot="label" datetime={date} class="flex-1 font-mono text-xs text-muted sm:w-30 sm:flex-none">{date}</time>
+        <time datetime={formatDate(date)} class="flex-1 font-mono text-xs text-muted sm:w-30 sm:flex-none">{formatDate(date)}</time>
         <a
-          href="/writing/2026/lorem-ipsum"
+          href={`/writing/${id}`}
           class="order-last basis-full sm:order-0 sm:min-w-0 sm:flex-1 hover:text-accent"
         >
           {title}

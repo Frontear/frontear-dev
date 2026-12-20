@@ -1,5 +1,5 @@
 import { defineCollection } from "astro/content/config";
-import { file } from "astro/loaders";
+import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 const contributions = defineCollection({
@@ -23,6 +23,16 @@ const links = defineCollection({
     label: z.string(),
     href: z.url(),
   })
+});
+
+const posts = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "content/posts" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.date(),
+    tag: z.string(),
+  }),
 });
 
 const projects = defineCollection({
@@ -52,6 +62,7 @@ const status = defineCollection({
 export const collections = {
   contributions,
   links,
+  posts,
   projects,
   status,
 };

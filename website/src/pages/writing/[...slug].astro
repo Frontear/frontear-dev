@@ -1,0 +1,37 @@
+---
+import { render } from "astro:content";
+import { formatDate, getPosts, getReadingTime } from "../../utils/posts";
+
+import Base from "../../layouts/Base.astro";
+
+const { post } = Astro.props;
+const { title, description, date, tag } = post.data;
+
+const { Content } = await render(post);
+
+export async function getStaticPaths() {
+  return (await getPosts()).map(post => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+};
+---
+
+<Base title="Blog">
+  <article class="pt-4.5">
+    <div class="font-mono text-xs text-muted">
+      <time datetime={formatDate(date)}>{formatDate(date)}</time> | #{tag} | {getReadingTime(post)} min read
+    </div>
+    <h1 class="mt-1.5 mb-2 font-serif text-3xl font-medium text-balance">{title}</h1>
+    <p class="mb-5.5 text-muted">{description}</p>
+
+    <div class="prose prose-sm text-base">
+      <Content />
+    </div>
+
+    <div class="mt-6 flex flex-wrap justify-between gap-x-4 gap-y-1 font-mono text-xs text-muted">
+      <a href="/writing" class="text-accent hover:underline">&larr; all posts</a>
+      <span>this post is licensed <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license" class="text-accent hover:underline">CC BY-SA 4.0</a></span>
+    </div>
+  </article>
+</Base>
